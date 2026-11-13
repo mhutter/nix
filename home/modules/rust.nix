@@ -11,7 +11,10 @@ let
   };
   cargoConfig = {
     build.rustc-wrapper = "${pkgs.sccache}/bin/sccache";
-    registry.global-credential-providers = [ "cargo:token" ];
+    registry = {
+      global-credential-providers = [ "cargo:token" ];
+      global-min-publish-age = "3 days";
+    };
     registries = cargoRegistries;
   };
 
