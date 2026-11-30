@@ -14,6 +14,7 @@ let
 in
 {
   imports = [
+    ./dns.nix
     ./hardware-configuration.nix
     ./wireguard.nix
     ../../nixos
