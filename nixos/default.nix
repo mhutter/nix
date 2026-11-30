@@ -188,6 +188,8 @@ in
       trusted-public-keys = [
         "cache.mhnet.app-1:gWRYoyxv4XPxFPfVDgjCi4GkdNVC7oJiwDhAuNqvTjw="
       ];
+      # Don't remember cache misses for long; our cache often catches up shortly after input bumps
+      narinfo-cache-negative-ttl = 60;
     };
   };
 
