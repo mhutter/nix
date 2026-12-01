@@ -8,7 +8,7 @@
     nixpkgs-omnissa.url = "github:muscaln/nixpkgs/omnissa";
 
     home-manager = {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
