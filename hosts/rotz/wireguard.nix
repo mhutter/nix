@@ -20,7 +20,9 @@ in
     # exclusive; this restores that. Split routes (ringler.ch, ~mhnet.app on
     # tailscale0) are unaffected. NetworkManager may re-enable its link's
     # default route when it reapplies the connection (reconnect, DHCP renewal).
-    {
+    # Only when the secrets define riag0: secrets.fake.nix (nix-cache-warm) has
+    # none, and a bare riag0 fails wg-quick's key assertion.
+    (lib.optionalAttrs (secrets.wg-quick.interfaces ? riag0) {
       riag0 = {
         postUp = ''
           : > ${state}
@@ -42,6 +44,6 @@ in
           fi
         '';
       };
-    }
+    })
   ];
 }
