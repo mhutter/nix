@@ -46,6 +46,7 @@ in
     firefox
     omnissa-horizon-client
     openmw
+    protonmail-desktop
     remmina
     webex
 
