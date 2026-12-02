@@ -59,6 +59,7 @@
         ".config/BraveSoftware"
         ".config/CTI"
         ".config/Code"
+        ".config/Proton Mail"
         ".config/archmage-idle"
         ".config/autorandr"
         ".config/gcloud"
