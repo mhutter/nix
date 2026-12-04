@@ -60,6 +60,10 @@ in
         tmux new-session -A -s "$1"
       }
 
+      tag-release() {
+        git tag -s "$1" -m "Release $1"
+      }
+
       argo-access() {
         kubectl -n argocd get secret/argocd-initial-admin-secret -o json | \
           jq -r '.data.password|@base64d' | \
