@@ -123,7 +123,22 @@ in
   # Printing
   services.printing = {
     enable = true;
-    drivers = with pkgs; [ epson-escpr ];
+    # escpr2 (not escpr) ships the ET-4750 PPD with duplex support
+    drivers = with pkgs; [ epson-escpr2 ];
+  };
+  hardware.printers = {
+    ensurePrinters = [
+      {
+        name = "EPSON_ET-4750_Series";
+        description = "EPSON ET-4750";
+        deviceUri = "ipp://192.168.1.10/ipp/print";
+        model = "epson-inkjet-printer-escpr2/Epson-ET-4750_Series-epson-escpr2-en.ppd";
+        ppdOptions = {
+          PageSize = "A4";
+        };
+      }
+    ];
+    ensureDefaultPrinter = "EPSON_ET-4750_Series";
   };
 
   # Samba share browsing
