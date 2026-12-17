@@ -32,15 +32,7 @@
         HostKeyAlgorithms = "ecdsa-sha2-nistp256";
       };
     }
-    // lib.recursiveUpdate secrets.sshHosts (
-      lib.genAttrs [ "rhea" "rhea-direct" ] (_: {
-        # Hybrid post-quantum only: host key and client auth
-        HostKeyAlgorithms = "ssh-mldsa44-ed25519";
-        PubkeyAcceptedAlgorithms = "ssh-mldsa44-ed25519";
-        IdentityFile = "~/.ssh/id_mldsa44_ed25519";
-        IdentitiesOnly = true;
-      })
-    );
+    // secrets.sshHosts;
 
     extraConfig = ''
       # Disable unused features
