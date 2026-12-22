@@ -30,6 +30,8 @@
 
       "source.developers.google.com" = {
         HostKeyAlgorithms = "ecdsa-sha2-nistp256";
+        # Google doesn't offer PQ KEX yet
+        KexAlgorithms = "mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com,ecdh-sha2-nistp521";
       };
     }
     // secrets.sshHosts;
